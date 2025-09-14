@@ -249,6 +249,9 @@ plugins.hover:extend {
 plugins.codecompanion:extend {
 	keys = {
 		{ "<Leader>cc", "<cmd>CodeCompanionChat<cr>" },
+		-- { "n", "v" }, "<C-a>", "<cmd>CodeCompanionActions<cr>",
+		-- { "n", "v" }, "<LocalLeader>a", "<cmd>CodeCompanionChat Toggle<cr>",
+		-- "v", "ga", "<cmd>CodeCompanionChat Add<cr>",
 	},
 }
 
@@ -273,8 +276,23 @@ local iron = bind_module "iron.core"
 plugins.iron:extend {
 	keys = {
 		{ "<LocalLeader>rr", iron "toggle_repl", desc = "REPL toggle" },
+		-- If repl_open_command is a table as above, then the following keymaps are
+		-- available
+		-- toggle_repl_with_cmd_1 = "<LocalLeader>rv",
+		-- toggle_repl_with_cmd_2 = "<LocalLeader>rh",
 		{ "<LocalLeader>rR", iron "restart_repl", desc = "REPL restart" }, -- calls `IronRestart` to restart the repl
 		{ "<LocalLeader>sc", iron "send_motion", desc = "Send motion" },
+		-- { "<LocalLeader>sc", iron "visual_send", desc = "", mode = "v" },
+		-- { "<LocalLeader>sf", iron "send_file", desc = "" },
+		-- { "<LocalLeader>sl", iron "send_line", desc = "" },
+		-- { "<LocalLeader>sp", iron "send_paragraph", desc = "" },
+		-- { "<LocalLeader>su", iron "send_until_cursor", desc = "" },
+		-- { "<LocalLeader>sm", iron "send_mark", desc = "" },
+		-- { "<LocalLeader>sb", iron "send_code_block", desc = "" },
+		-- { "<LocalLeader>sn", iron "send_code_block_and_move", desc = "" },
+		-- { "<LocalLeader>mc", iron "mark_motion", desc = "" },
+		-- { "<LocalLeader>mc", iron "mark_visual", desc = "" },
+		-- { "<LocalLeader>md", iron "remove_mark", desc = "" },
 		{ "<LocalLeader>s<cr>", iron "cr", desc = "" },
 		{ "<LocalLeader>s<space>", iron "interrupt", desc = "REPL Interrupt" },
 		{ "<LocalLeader>sq", iron "exit", desc = "REPL exit" },

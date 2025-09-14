@@ -37,3 +37,13 @@ plugins.render_markdown:extend {
 		file_types = { "markdown", "codecompanion" },
 	},
 }
+
+-- Enable Copilot only for work
+vim.api.nvim_create_autocmd("BufEnter", {
+	pattern = "*",
+	callback = function()
+		local filepath = vim.api.nvim_buf_get_name(0)
+		local status = filepath:find "/archipelo/" ~= nil
+		vim.b.copilot_enabled = status
+	end,
+})
